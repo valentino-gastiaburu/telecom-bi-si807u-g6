@@ -1,0 +1,10 @@
+indicador,tarea,operador,valor,accion,responsable,fijado_en
+M1_frescura_dias,M1,>,35,Revisar la carga mensual y relanzar el flujo; el tablero marca la estimación como antigua,Analista BI (responsable de datos),2026-12-06T03:20:51.289964+00:00
+M1_cobertura_pct,M1,<,100,Bloquear el uso de la salida y relanzar el flujo,Analista BI (responsable de datos),2026-12-06T03:20:51.301706+00:00
+M1_mape_h1_maduro_pct,M1,>,3,Revisar el modelo; el tablero muestra la persistencia como estimación oficial,Gerente Comercial y Analista BI,2026-12-06T03:20:51.301731+00:00
+M2_frescura_dias,M2,>,35,Revisar la carga mensual y relanzar el flujo; la lista no se usa,Analista BI (responsable de datos),2026-12-06T03:20:51.301736+00:00
+M2_cobertura_pct,M2,<,100,Bloquear el uso de la lista y relanzar el flujo,Analista BI (responsable de datos),2026-12-06T03:20:51.30174+00:00
+M2_psi_puntaje,M2,>,0.2,"Suspender la lista, restaurar la última salida válida e investigar el cambio",Analista BI; informa al Jefe de Retención,2026-12-06T03:20:51.301744+00:00
+M2_caida_reclamos_abiertos,M2,>,0.5,Confirmar con el dueño de datos de Atención si cambió el registro de resoluciones; la lista se usa con advertencia,Responsable de datos de Atención al Cliente,2026-12-06T03:20:51.301748+00:00
+M2_captura_madura_pct,M2,<,20,Volver a la regla operativa y reentrenar,Jefe de Retención,2026-12-06T03:20:51.301752+00:00
+M2_caida_sin_factura,M2,>,0.5,Confirmar con Facturación si cambió la entrega del cierre (clientes sin factura del mes anterior); la lista se usa con advertencia,Responsable de datos de Facturación,2026-12-06T06:08:39.164808+00:00

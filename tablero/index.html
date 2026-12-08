@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telecom · Tablero de BI y analítica predictiva · SI807U G6</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <span class="logo">T</span>
+    <div><strong>Telecom · BI y analítica predictiva</strong><small>SI807U · Grupo 6 · examen final</small></div>
+  </div>
+  <div id="usuario" class="usuario oculto">
+    <span id="u-email"></span><span id="u-perfil" class="chip"></span>
+    <button id="btn-salir" class="secundario">Salir</button>
+  </div>
+</header>
+
+<main>
+  <section id="pantalla-ingreso" class="tarjeta ingreso oculto">
+    <h1>Ingreso</h1>
+    <p class="nota">El acceso es por usuario. Cada cuenta tiene un perfil (supervisor o restringido) y la base de datos solo entrega las regiones de ese perfil.</p>
+    <form id="form-ingreso">
+      <label>Correo<input id="in-email" type="email" autocomplete="username" required></label>
+      <label>Contraseña<input id="in-clave" type="password" autocomplete="current-password" minlength="8" required></label>
+      <div class="fila">
+        <button type="submit">Ingresar</button>
+        <button type="button" id="btn-registro" class="secundario">Crear cuenta</button>
+      </div>
+      <p id="msg-ingreso" class="mensaje"></p>
+    </form>
+    <div class="aviso" id="acceso-evaluacion">
+      <b>Cuentas de evaluación</b> (contraseña de ambas: <code>12345678</code>)
+      <ul>
+        <li><code>supervisor@telecom-g6.pe</code> · perfil <b>supervisor</b>: ve las cinco regiones (Centro, Lima, Norte, Oriente y Sur), el detalle por cliente y factura, la vista de la PC4 completa y exporta a CSV.</li>
+        <li><code>restringido@telecom-g6.pe</code> · perfil <b>restringido</b>: ve solo la región Norte en todas las pestañas, el selector de región, las exportaciones y el puente; las demás regiones no llegan al navegador.</li>
+      </ul>
+      Ambos pueden registrar una selección (queda en la bitácora de uso) y ver Operación (publicaciones, alertas, umbrales y corridas). Cada cuenta nueva que se cree desde esta página queda sin perfil hasta que el administrador se lo asigne.
+    </div>
+  </section>
+
+  <section id="pantalla-sin-perfil" class="tarjeta oculto">
+    <h1>Cuenta sin perfil asignado</h1>
+    <p>Tu cuenta existe, pero todavía no tiene un perfil. Envía este identificador al administrador del tablero para que te asigne supervisor o restringido:</p>
+    <code id="sp-uid" class="uid"></code>
+  </section>
+
+  <section id="app" class="oculto">
+    <div id="cinta" class="cinta"></div>
+    <nav class="pestanas">
+      <button data-vista="resumen" class="activa">Resumen</button>
+      <button data-vista="ingresos">Ingresos y pronóstico</button>
+      <button data-vista="retencion">Retención</button>
+      <button data-vista="historia">Corte e historia</button>
+      <button data-vista="operacion">Operación</button>
+    </nav>
+    <div id="vista"></div>
+  </section>
+</main>
+
+<dialog id="dlg-registro">
+  <form method="dialog" id="form-reg">
+    <h2>Registrar esta selección</h2>
+    <p class="nota">Queda guardada con tu usuario, la hora y los filtros actuales (evidencia del ejercicio de decisión).</p>
+    <pre id="reg-filtros"></pre>
+    <label>Interpretación y acción<textarea id="reg-nota" rows="4" required></textarea></label>
+    <div class="fila"><button value="ok" id="reg-ok">Guardar</button><button value="cancel" class="secundario" formnovalidate>Cancelar</button></div>
+  </form>
+</dialog>
+
+<footer>Datos: Supabase (sa-east-1), capa de consumo ef_bi con seguridad por filas · Pronósticos: M1-v1.0 · Riesgo de baja: M2-v1.0</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.js"></script>
+<script src="/config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
