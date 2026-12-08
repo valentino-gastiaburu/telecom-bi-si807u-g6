@@ -1,0 +1,13 @@
+consulta,perfil,estrategia,repeticiones,mediana_ms,max_ms,med_id_desde,med_id_hasta
+Q1,supervisor,directa,7,808.1,810.8,3,15
+Q1,supervisor,optimizada,7,0.3,0.6,4,16
+Q1,restringido,directa,7,803.3,807.3,19,31
+Q1,restringido,optimizada,7,0.3,0.4,20,32
+Q2,supervisor,directa,7,5195.3,5392.9,35,47
+Q2,supervisor,optimizada,7,0.5,15.6,36,48
+Q2,restringido,directa,7,5105.0,5394.1,51,63
+Q2,restringido,optimizada,7,0.4,1.1,52,64
+Q3,supervisor,directa,7,536.3,537.6,67,79
+Q3,supervisor,optimizada,7,536.4,539.5,68,80
+Q3,restringido,directa,7,537.1,546.0,83,95
+Q3,restringido,optimizada,7,536.6,538.2,84,96

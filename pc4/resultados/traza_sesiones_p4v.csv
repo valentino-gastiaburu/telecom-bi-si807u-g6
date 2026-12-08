@@ -1,0 +1,26 @@
+id;prueba;sesion;paso;pid;txid;t_utc;detalle
+1;T2;A (equipo L1);inicia publicación de L1-i1;96529;2021;2026-12-06 21:15:04.504;
+2;T2;A (equipo L1);publicar devuelve (bloqueo tomado, sin commit);96529;2021;2026-12-06 21:15:04.826;{"estado": "CONFIRMADO", "corte_base": 0, "corte_publicado": "C1", "filas_hechos_nuevas": 2}
+3;T2;A (equipo L1);commit;96529;2021;2026-12-06 21:15:12.831;
+4;T2;B (equipo L2);pide publicar L2-i1 (base C0);96531;;2026-12-06 21:15:15.983;{"corte_publicado_visto": 1}
+5;T2;B (equipo L2);respuesta de publicar;96531;2022;2026-12-06 21:15:15.986;{"estado": "BASE_OBSOLETA", "corte_base": 0, "corte_publicado_actual": 1}
+6;T2;B (equipo L2);reprocesa L2 sobre C1 (intento 2);96542;2025;2026-12-06 21:15:41.604;{"op_id": "OP-L2", "estado": "PREPARADO", "huella": "ea796d7a9be0413a265d73ed57c3743a", "cand_id": "L2-i2", "corte_base": 1}
+7;T2;B (equipo L2);valida L2-i2;96542;2025;2026-12-06 21:15:41.634;{"estado": "VALIDADO", "cand_id": "L2-i2"}
+8;T3;R (lector);lectura 1 con corte fijado C1;96543;;2026-12-06 21:15:48.045;{"ingresos": 857534.46, "reclamos": 541, "v_kpi_cortes": "C1", "filas_detalle": 10767, "v_corte_visible": "C1", "ingresos_detalle": 857534.46, "v_detalle_cortes": "C1", "puntero_publicado": 1}
+9;T3;P (publicador L2);publica L2-i2 y pierde la confirmación;96545;2027;2026-12-06 21:15:54.644;{"estado": "PUBLICADO", "corte_base": 1, "confirmacion": "PERDIDA", "corte_publicado": "C2", "filas_hechos_nuevas": 2}
+10;T3;R (lector);lectura 2 con corte fijado C1, después de publicar C2;96546;;2026-12-06 21:16:03.120;{"ingresos": 857534.46, "reclamos": 541, "v_kpi_cortes": "C1", "filas_detalle": 10767, "estado_registro": "PUBLICADO_SIN_CONFIRMAR", "v_corte_visible": "C1", "ingresos_detalle": 857534.46, "v_detalle_cortes": "C1", "puntero_publicado": 2}
+11;T3;N (sesión nueva);lectura sin corte fijado;96546;2028;2026-12-06 21:16:03.133;{"ingresos": 857574.46, "reclamos": 542, "v_kpi_cortes": "C2", "filas_detalle": 10767, "v_corte_visible": "C2", "ingresos_detalle": 857574.46, "v_detalle_cortes": "C2", "puntero_publicado": 2}
+12;T3;P2 (reintento);conteos antes del reintento;96548;;2026-12-06 21:16:11.139;{"cortes": 3, "puntero": 2, "snap_kpi": 18, "filas_fact": 10769, "filas_inter": 1806, "estado_OP_L2": "PUBLICADO_SIN_CONFIRMAR", "pub_registro": 3}
+13;T3;P2 (reintento);reintento con el mismo op_id;96548;2029;2026-12-06 21:16:11.144;{"estado": "CONFIRMADO", "visible": "C2", "corte_publicado": "C2"}
+14;T3;P2 (reintento);conteos después del reintento;96548;2029;2026-12-06 21:16:11.144;{"cortes": 3, "puntero": 2, "snap_kpi": 18, "filas_fact": 10769, "filas_inter": 1806, "estado_OP_L2": "CONFIRMADO", "pub_registro": 3}
+15;T3;A2 (reenvío L1);prepara L1 de nuevo;96549;2030;2026-12-06 21:16:17.510;{"op_id": "OP-L1", "estado": "PREPARADO", "huella": "c3a73d13badb06f9200ffe3059152d40", "cand_id": "L1-i2", "corte_base": 2}
+16;T3;A2 (reenvío L1);valida;96549;2030;2026-12-06 21:16:17.542;{"estado": "VALIDADO", "cand_id": "L1-i2"}
+17;T3;A2 (reenvío L1);reenvía;96549;2030;2026-12-06 21:16:17.544;{"estado": "REENVIO_IDENTICO", "visible": "C2", "corte_publicado": "C1"}
+18;T3;A2 (reenvío L1);conteos después del reenvío;96549;2030;2026-12-06 21:16:17.544;{"cortes": 3, "puntero": 2, "filas_fact": 10769, "pub_registro": 3}
+19;T4;L3;prepara L3 sobre C2;96552;2031;2026-12-06 21:16:24.388;{"op_id": "OP-L3", "estado": "PREPARADO", "huella": "b3e259809165feefbc6e09fda71ccf39", "cand_id": "L3-i1", "corte_base": 2}
+20;T4;L3;valida;96552;2031;2026-12-06 21:16:24.417;{"causa": "vigencia", "estado": "BLOQUEADO", "cand_id": "L3-i1"}
+21;T4;L3;intenta publicar;96552;2031;2026-12-06 21:16:24.419;{"causa": "bloqueado por calidad: vigencia", "estado": "NO_PUBLICADO", "visible": "C2"}
+22;T4;LX;contenido LX bajo OP-L1;96552;2031;2026-12-06 21:16:24.419;{"causa": "OP_ID_REUTILIZADO con huella distinta", "op_id": "OP-L1", "estado": "RECHAZADO"}
+23;T4;LX;prepara LX con su propio op_id;96552;2031;2026-12-06 21:16:24.420;{"op_id": "OP-LX", "estado": "PREPARADO", "huella": "91bbf2c06171deb528a85a8b9ff16af7", "cand_id": "LX-i1", "corte_base": 2}
+24;T4;LX;valida;96552;2031;2026-12-06 21:16:24.444;{"causa": "unicidad", "estado": "BLOQUEADO", "cand_id": "LX-i1"}
+25;T4;fin;estado final;96552;2031;2026-12-06 21:16:24.445;{"cortes": 3, "puntero": 2, "visible": "C2"}

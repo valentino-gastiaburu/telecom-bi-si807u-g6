@@ -1,0 +1,24 @@
+log_id,op_id,huella,lote,cand_id,corte_base,corte_publicado,intento,hora_utc,estado,causa
+1,OP-C0,bbee8f97,L0,,,0,1,11:15:14.702,CONFIRMADO,C0 derivado del corte C3 de la PC3
+2,OP-L1,c3a73d13,L1,L1-i1,0,,1,11:20:41.627,PREPARADO,
+3,OP-L2,ea796d7a,L2,L2-i1,0,,1,11:20:41.629,PREPARADO,
+4,OP-L1,c3a73d13,L1,L1-i1,0,,1,11:20:41.661,VALIDADO,
+5,OP-L2,ea796d7a,L2,L2-i1,0,,1,11:20:41.686,VALIDADO,
+6,OP-L1,c3a73d13,L1,L1-i1,0,1,1,11:20:41.822,PUBLICADO,filas de hechos nuevas: 2
+7,OP-L1,c3a73d13,,,,1,,11:20:41.823,CONFIRMADO,
+8,OP-L2,ea796d7a,L2,L2-i1,0,1,1,11:20:41.823,BASE_OBSOLETA,base C0 distinta del corte publicado C1
+9,OP-L2,ea796d7a,L2,L2-i2,1,,2,11:20:53.438,PREPARADO,
+10,OP-L2,ea796d7a,L2,L2-i2,1,,2,11:20:53.467,VALIDADO,
+11,OP-L2,ea796d7a,L2,L2-i2,1,2,2,11:20:57.892,PUBLICADO,filas de hechos nuevas: 2
+12,OP-L2,,,,,,,11:20:57.893,INTERRUMPIDO,el proceso terminó después de publicar y antes de confirmar el éxito
+13,OP-L2,ea796d7a,L2,L2-i2,1,2,2,11:21:03.797,RECUPERADO,el registro durable ya contiene la publicación C2
+14,OP-L2,ea796d7a,,,,2,,11:21:03.798,CONFIRMADO,
+15,OP-L1,c3a73d13,L1,L1-i2,2,,2,11:21:03.801,PREPARADO,
+16,OP-L1,c3a73d13,L1,L1-i2,2,,2,11:21:03.828,VALIDADO,
+17,OP-L1,c3a73d13,L1,L1-i2,2,1,2,11:21:03.828,REENVIO_IDENTICO,el registro durable ya contiene la publicación C1
+18,OP-L3,b3e25980,L3,L3-i1,2,,1,11:21:03.829,PREPARADO,
+19,OP-L3,b3e25980,L3,L3-i1,2,,1,11:21:03.853,BLOQUEADO,calidad: vigencia
+20,OP-L3,b3e25980,L3,L3-i1,2,,1,11:21:03.853,NO_PUBLICADO,candidato bloqueado por calidad: vigencia
+21,OP-L1,91bbf2c0,LX,LX-i0,2,,1,11:21:03.854,RECHAZADO,OP_ID_REUTILIZADO con huella distinta
+22,OP-LX,91bbf2c0,LX,LX-i1,2,,1,11:21:03.855,PREPARADO,
+23,OP-LX,91bbf2c0,LX,LX-i1,2,,1,11:21:03.878,BLOQUEADO,calidad: unicidad

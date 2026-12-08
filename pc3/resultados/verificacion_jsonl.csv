@@ -1,0 +1,6 @@
+archivo,lineas,lineas_validas,err_json,err_campos,err_obligatorios,err_tipos,suma_huella
+interacciones_L0_i1.jsonl,41381,41381,0,0,0,0,89005919970279
+interacciones_L1_i1.jsonl,4100,4100,0,0,0,0,8755318554983
+interacciones_L2_i1.jsonl,4365,4365,0,0,0,0,9327968029709
+interacciones_L2_i2.jsonl,4365,4365,0,0,0,0,9327968029709
+interacciones_L3_i1.jsonl,4819,4819,0,0,0,0,10331427267573
